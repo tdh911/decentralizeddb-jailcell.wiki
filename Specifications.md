@@ -35,9 +35,9 @@
 |  | FileBlock | shall be a container class for a chunk of a file |  |
 |  | FileBlock | shall contain its order in the file |  |
 |  | FileBlock | shall contain an encrypted chunk of the file's content |  |
-|  | FileData | shall be a container class for a file's data |  |
-|  | FileData | shall contain the filename |  |
-|  | FileData | shall contain the size of the file in fileblocks |  |
+| Object | FileData | shall be a container class for a file's data |  |
+| Object | FileData | shall contain the filename |  |
+| Object | FileData | shall contain the size of the file in fileblocks |  |
 |  | FileTable | shall manage the file table in the database |  |
 |  | FileTable | shall update existing files or insert new files into the table owned by the specified user |  |
 |  | FileTable | shall retrieve all files in the table associated with a specified user | SQLException |
@@ -56,8 +56,8 @@
 |  | Validations | shall confirm the validity of a provided username | BadRequest |
 |  | Validations | shall confirm the validity of a provided secret key | BadRequest |
 |  | Constants | shall contain all constants |  |
-|  | DecentralizedDBError | class of all Decentralized Database errors |  |
-|  | BadRequest | (400) raised for bad DecentralizedDB requests |  |
-|  | EncryptionError.java | (500) raised when encountering encryption issues |  |
-|  | FileNotFoundError | (404) raised when searching for nonexistent files |  |
-|  | JailCellServerError | (500) raised when encountering Jail Cell issues |  |
+| Exception | DecentralizedDBError | class of all Decentralized Database errors |  |
+| DecentralizedDBError | BadRequest | (400) raised for bad DecentralizedDB requests |  |
+| DecentralizedDBError | EncryptionError.java | (500) raised when encountering encryption issues |  |
+| DecentralizedDBError | FileNotFoundError | (404) raised when searching for nonexistent files |  |
+| DecentralizedDBError | JailCellServerError | (500) raised when encountering Jail Cell issues |  |
