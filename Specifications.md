@@ -3,7 +3,7 @@
 | AbstractHandler | DecentralizedDB | shall set system properties collected from a specified file [sqlaccess.properties] |  |
 | AbstractHandler | DecentralizedDB | shall boot up the server listening to a specified port number | Exception |
 | AbstractHandler | DecentralizedDB | shall handle HTTP POST requests by transferring the request to the 'Dispatcher' as a 'DecentralizedDBRequest' instance | IOException, ServerletException |
-|  | DecentralizedDBRequest | 'shall be a container class to store necessary data from the HTTP POST request |  |
+|  | DecentralizedDBRequest | shall be a container class to store necessary data from the HTTP POST request |  |
 |  | DecentralizedDBRequest | shall contain the method/action requested |  |
 |  | DecentralizedDBRequest | shall contain the username |  |
 |  | DecentralizedDBRequest | shall contain the secret key |  |
@@ -24,7 +24,7 @@
 |  | Reno | shall retrieve all fileblocks from Jail Cells with provided keys | JailCellServerError |
 |  | Reno | shall thread iterative Jail Cell process for 'write', 'delete', and 'read' |  |
 |  | JailCellAccess | shall provde a set of 'JailCellInfo' containing all the associated ip and url in the Jail Cell Access table | SQLException |
-|  | JailCellInfo | 'shall be a container class to store necessary data about a Jail Cell, which is the cell itself |  |
+|  | JailCellInfo | shall be a container class to store necessary data about a Jail Cell, which is the cell itself |  |
 |  | JailCellInfo | shall contain the ip |  |
 |  | JailCellInfo | shall contain the url |  |
 |  | DataManipulator | shall divide the provided file content into a predefined number of chunks |  |
