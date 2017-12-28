@@ -29,9 +29,9 @@
 |  |  | JailCellInfo | shall contain the url |  |
 | DataManipulator.java |  | DataManipulator | shall divide the provided file content into a predefined number of chunks |  |
 |  |  | DataManipulator | shall create an ordering scheme for a specified number of fileblocks |  |
-|  |  | DataManipulator | shall encrypt each chunk of the file content in the fileblocks |  |
+|  |  | DataManipulator | shall encrypt each chunk of the file content in the fileblocks | EncryptionError |
 |  |  | DataManipulator | shall create a set of access keys for all the fileblocks of a specified file owned by a user. |  |
-|  |  | DataManipulator | shall reconstruct a file from a set of fileblocks |  |
+|  |  | DataManipulator | shall reconstruct a file from a set of fileblocks | EncryptionError |
 | FileBlock.java |  | FileBlock | shall be a container class for a chunk of a file |  |
 |  |  | FileBlock | shall contain its order in the file |  |
 |  |  | FileBlock | shall contain an encrypted chunk of the file's content |  |
@@ -40,21 +40,21 @@
 |  |  | FileData | shall contain the size of the file in fileblocks |  |
 | FileTable.java |  | FileTable | shall manage the file table in the database |  |
 |  |  | FileTable | shall update existing files or insert new files into the table owned by the specified user |  |
-|  |  | FileTable | shall retrieve all files in the table associated with a specified user |  |
-|  |  | FileTable | shall retrieve a specified file in the table associated with a specified user |  |
-|  |  | FileTable | shall remove a specified file in the table associated with a specified user |  |
-|  |  | FileTable | shall remove all files in the table associated with a specified user in addition to the user itself |  |
-|  |  | FileTable | shall verify the existence of a specified file in the table under a specified user |  |
-| CryptoBlock.java |  | CryptoBlock | shall encrypt a chunk of file content provided the secret key |  |
-|  |  | CryptoBlock | shall decrypt a chunk of encrypted file content provided the secret key |  |
+|  |  | FileTable | shall retrieve all files in the table associated with a specified user | SQLException |
+|  |  | FileTable | shall retrieve a specified file in the table associated with a specified user | SQLException |
+|  |  | FileTable | shall remove a specified file in the table associated with a specified user | SQLException |
+|  |  | FileTable | shall remove all files in the table associated with a specified user in addition to the user itself | SQLException |
+|  |  | FileTable | shall verify the existence of a specified file in the table under a specified user | SQLException |
+| CryptoBlock.java |  | CryptoBlock | shall encrypt a chunk of file content provided the secret key | Exception |
+|  |  | CryptoBlock | shall decrypt a chunk of encrypted file content provided the secret key | Exception |
 | Hasher.java |  | Hasher | shall generate a secret key used to encrypt data from the user |  |
 |  |  | Hasher | shall generate a block key for a specified file's fileblock |  |
-| HttpUtility.java |  | HttpUtility | shall be able to make an HTTP POST request to a target Jail Cell disregarding the response |  |
-|  |  | HttpUtility | shall be able to make an HTTP POST request to a target Jail Cell returning the response data in JSON format |  |
-|  |  | HttpUtility | shall convert data from an input stream into a string |  |
-| SqlAccess |  | SqlAccess | shall provide an SQL connection to the database using system properties |  |
-| Validations.java |  | Validations | shall confirm the validity of a provided username |  |
-|  |  | Validations | shall confirm the validity of a provided secret key |  |
+| HttpUtility.java |  | HttpUtility | shall be able to make an HTTP POST request to a target Jail Cell disregarding the response | JailCellServerError |
+|  |  | HttpUtility | shall be able to make an HTTP POST request to a target Jail Cell returning the response data in JSON format | JailCellServerError |
+|  |  | HttpUtility | shall convert data from an input stream into a string | IOException |
+| SqlAccess |  | SqlAccess | shall provide an SQL connection to the database using system properties | SQLException |
+| Validations.java |  | Validations | shall confirm the validity of a provided username | BadRequest |
+|  |  | Validations | shall confirm the validity of a provided secret key | BadRequest |
 | Constants.java |  | Constants | shall contain all constants |  |
 | DecentralizedDBError.java |  | DecentralizedDBError | class of all Decentralized Database errors |  |
 | BadRequest.java |  | BadRequest | (400) raised for bad DecentralizedDB requests |  |
