@@ -1,5 +1,5 @@
 | Class Extension | Class | Specification | Throw Exceptions |
-|-----------------|-------|---------------|------------------|
+|:-----------------|-------:|:---------------|:------------------:|
 | AbstractHandler | DecentralizedDB | shall set system properties collected from a specified file [sqlaccess.properties] |  |
 | AbstractHandler | DecentralizedDB | shall boot up the server listening to a specified port number | Exception |
 | AbstractHandler | DecentralizedDB | shall handle HTTP POST requests by transferring the request to the 'Dispatcher' as a 'DecentralizedDBRequest' instance | IOException, ServerletException |
